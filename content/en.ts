@@ -2,8 +2,10 @@ import type { Dict } from "./pt";
 import { pt } from "./pt";
 
 // Project colors are shared with the Portuguese version; only text changes here.
+// Busca pelo slug, não pela posição: remover ou reordenar projetos não quebra a versão em inglês.
+const ptProject = (slug: string) => pt.projects.find((x) => x.slug === slug)!;
 const color = (slug: string) => {
-  const p = pt.projects.find((x) => x.slug === slug)!;
+  const p = ptProject(slug);
   return { color: p.color, ink: p.ink, soft: p.soft };
 };
 
@@ -57,7 +59,6 @@ export const en: Dict = {
   highlights: [
     { value: "12 years", label: "in financial software, from consortium systems to B2B payments" },
     { value: "25 → 5 min", label: "deploy time at Blu after I moved 10+ modules to micro frontends" },
-    { value: "264k", label: "installs of Manual Téc. do Mecânico, my app on Google Play" },
     { value: "~100k", label: "yearly npm downloads of Ocean DS, Blu's open source design system" },
   ],
   experience: [
@@ -96,24 +97,6 @@ export const en: Dict = {
   },
   projects: [
     {
-      slug: "manual-tec-do-mecanico",
-      name: "Manual Téc. do Mecânico",
-      kind: "Android app",
-      summary:
-        "Auto mechanics and electrical manuals, maintenance videos and 2,800+ OBD-II fault codes in Portuguese, with likely causes and repair tips. Built for mechanics, auto electricians and students.",
-      stats: [
-        { value: "264k", label: "installs" },
-        { value: "4.4", label: "Google Play rating" },
-        { value: "2.6k", label: "reviews" },
-      ],
-      stack: "",
-      links: [{ href: "https://play.google.com/store/apps/details?id=com.guiadomecanico", label: "View on Google Play" }],
-      store: pt.projects[0].store,
-      icon: pt.projects[0].icon,
-      shots: pt.projects[0].shots,
-      ...color("manual-tec-do-mecanico"),
-    },
-    {
       slug: "pmoc-rapido",
       name: "PMOC Rápido",
       kind: "Android app",
@@ -124,9 +107,9 @@ export const en: Dict = {
         { href: "https://play.google.com/store/apps/details?id=br.app.pmocrapido", label: "View on Google Play" },
         { href: "https://pmocrapido.com.br", label: "pmocrapido.com.br" },
       ],
-      store: pt.projects[1].store,
-      icon: pt.projects[1].icon,
-      shots: pt.projects[1].shots,
+      store: ptProject("pmoc-rapido").store,
+      icon: ptProject("pmoc-rapido").icon,
+      shots: ptProject("pmoc-rapido").shots,
       ...color("pmoc-rapido"),
     },
     {
@@ -137,7 +120,7 @@ export const en: Dict = {
         "Upload a photo of yourself and one of your pet, and the AI tells you how much you look alike. Premium pack paid via Pix.",
       stack: "Next.js, generative AI, Pix",
       links: [{ href: "https://tal-dono-tal-pet.vercel.app", label: "Open the app" }],
-      shots: pt.projects[2].shots,
+      shots: ptProject("tal-dono-tal-pet").shots,
       ...color("tal-dono-tal-pet"),
     },
     {
@@ -155,7 +138,7 @@ export const en: Dict = {
         ],
       },
       wip: true,
-      shots: pt.projects[3].shots,
+      shots: ptProject("sacou").shots,
       summary: "Organizes pickup volleyball games.",
       stack: "React Native (Expo), TypeScript, ASP.NET Core (.NET 10), EF Core, PostgreSQL, pnpm + Turborepo monorepo",
       ...color("sacou"),

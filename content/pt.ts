@@ -60,10 +60,6 @@ export const pt = {
         "de deploy na Blu, depois que migrei 10+ módulos para micro frontends",
     },
     {
-      value: "264 mil",
-      label: "instalações do Manual Téc. do Mecânico, meu app na Play Store",
-    },
-    {
       value: "~100 mil",
       label:
         "downloads por ano do Ocean DS, o design system open source da Blu",
@@ -114,30 +110,6 @@ export const pt = {
   },
 
   projects: [
-    {
-      slug: "manual-tec-do-mecanico",
-      name: "Manual Téc. do Mecânico",
-      kind: "App Android",
-      summary:
-        "Manuais de mecânica e elétrica automotiva, vídeos de manutenção e mais de 2.800 códigos de falha OBD-II em português, com causas prováveis e dicas de reparo. Feito para mecânicos, eletricistas automotivos e estudantes.",
-      stats: [
-        { value: "264 mil", label: "instalações" },
-        { value: "4,4", label: "nota na Play Store" },
-        { value: "2,6 mil", label: "avaliações" },
-      ],
-      stack: "",
-      links: [{ href: "https://play.google.com/store/apps/details?id=com.guiadomecanico", label: "Ver na Play Store" }],
-      store: { os: "Android", category: "AutomotiveApplication", rating: 4.4, ratingCount: 2670 },
-      icon: "https://play-lh.googleusercontent.com/EV-kkQxJI0nTd6p7ih0WxJkxwYqXdPJAkbMswkcnG3Ox4d3Nfwi-WkABaT_xozYPwLj6oueZx3at3kMAmxNqCg",
-      shots: [
-        "https://play-lh.googleusercontent.com/0Wyi_0Oh78OwqKaLC23tK5hTntQn4NmRrJfBukzeqUwj7fpLR4-VJ1pJuTcmTlCf_QDqKGk7pGK4ek9Py7BicA",
-        "https://play-lh.googleusercontent.com/cYaOPnac-l7FakZhYeN1t0X2FZHauzLeCJ25TfcgEBgJv5pII_-aafIWt6DMXYb4AKtbi6pztQ-xoK4qhmZwiQ",
-        "https://play-lh.googleusercontent.com/Ox_48OshE_5erIrhVkzSK997Md2qosd9h10hggPxEF6Rqt-URAILf4GJE-WDhorkmRWz4LlFZJ0h9Bsp3MHywTs",
-      ],
-      color: "#F2B705",
-      ink: "#2B2200",
-      soft: "#FFF3C4",
-    },
     {
       slug: "pmoc-rapido",
       name: "PMOC Rápido",
