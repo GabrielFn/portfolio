@@ -2,9 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
+/** metade do tamanho da luz (.hero-light-glow tem 900px): centraliza no cursor */
+const GLOW_HALF = 450;
+
 /**
- * Nome do hero, estático. O único efeito é a luz de fundo que acompanha o cursor
- * (variáveis --mx/--my na seção). Desligado para quem usa redução de movimento ou toque.
+ * Nome do hero, estático. O único efeito é a luz de fundo que acompanha o cursor.
+ * O transform vai direto no elemento da luz: uma variável CSS na seção forçaria
+ * recálculo de estilo em todos os filhos a cada movimento do mouse.
+ * Desligado para quem usa redução de movimento ou toque.
  */
 export function HeroName({ lines }: { lines: string[] }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -15,12 +20,13 @@ export function HeroName({ lines }: { lines: string[] }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const area = (el.closest("section") ?? el) as HTMLElement;
+    const glow = area.querySelector<HTMLElement>(".hero-light-glow");
+    if (!glow) return;
     let frame = 0;
     let x = 0, y = 0;
     const apply = () => {
       frame = 0;
-      area.style.setProperty("--mx", `${x}px`);
-      area.style.setProperty("--my", `${y}px`);
+      glow.style.transform = `translate(${x - GLOW_HALF}px, ${y - GLOW_HALF}px)`;
     };
     const onMove = (e: PointerEvent) => {
       const r = area.getBoundingClientRect();
@@ -28,7 +34,7 @@ export function HeroName({ lines }: { lines: string[] }) {
       y = e.clientY - r.top;
       if (!frame) frame = requestAnimationFrame(apply);
     };
-    area.addEventListener("pointermove", onMove);
+    area.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       area.removeEventListener("pointermove", onMove);
