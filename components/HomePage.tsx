@@ -53,7 +53,7 @@ export function HomePage({ d }: { d: Dict }) {
       <main id="conteudo" style={{ overflowX: "clip" }}>
         <section id="topo" className="hero-wrap">
           <div className="hero-grid" aria-hidden="true" />
-          <div className="hero-light" aria-hidden="true" />
+          <div className="hero-light" aria-hidden="true"><div className="hero-light-glow" /></div>
           <div className="wrap hero">
           <div className="hero-layout">
             <div className="hero-main">
@@ -119,7 +119,7 @@ export function HomePage({ d }: { d: Dict }) {
           </div>
         </section>
 
-        <section id="projetos" className="wrap section" aria-labelledby="t-proj" style={{ paddingTop: 0 }}>
+        <section id="projetos" className="wrap section section-tight" aria-labelledby="t-proj">
           <div className="sec-head">
             <h2 id="t-proj" className="sec-title">{ui.projects}</h2>
             <p className="sec-note">{ui.projectsNote}</p>
@@ -127,7 +127,7 @@ export function HomePage({ d }: { d: Dict }) {
           <Projects items={projects} labels={{ wip: ui.wip, prototype: ui.prototype }} />
         </section>
 
-        <section id="stack" className="wrap section" aria-labelledby="t-stack" style={{ paddingTop: 0 }}>
+        <section id="stack" className="wrap section section-tight" aria-labelledby="t-stack">
           <div className="sec-head"><h2 id="t-stack" className="sec-title">{ui.stack}</h2></div>
           <dl className="dl">
             {stack.map((s) => (
@@ -136,7 +136,7 @@ export function HomePage({ d }: { d: Dict }) {
           </dl>
         </section>
 
-        <section id="sobre" className="wrap section" aria-labelledby="t-sobre" style={{ paddingTop: 0 }}>
+        <section id="sobre" className="wrap section section-tight" aria-labelledby="t-sobre">
           <div className="sec-head"><h2 id="t-sobre" className="sec-title">{ui.about}</h2></div>
           <div className="about">
             <div className="about-text">{about.map((p) => <p key={p}>{p}</p>)}</div>
