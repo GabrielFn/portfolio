@@ -1,7 +1,7 @@
 "use client";
 
 import "@useblu/ocean-core/ocean.min.css";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Chips, InternalContextualHero, List, ListAction } from "@useblu/ocean-react";
 import {
   Pix, PixOutline, ReceiptTax, ReceiptTaxOutline, TaxOutline, BarcodeOutline,
@@ -27,6 +27,28 @@ export default function OceanDemo({ tabLabels, label }: { tabLabels: string[]; l
   const [tab, setTab] = useState<TabId>("chips");
   const [picked, setPicked] = useState<string>("Nenhum filtro aplicado");
 
+  // fundo da aba ativa: um único elemento que desliza até a aba escolhida,
+  // em vez de cada aba trocar o próprio fundo de forma seca
+  const listRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const list = listRef.current, pill = pillRef.current;
+    if (!list || !pill) return;
+    const place = () => {
+      const active = list.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!active) return;
+      pill.style.width = `${active.offsetWidth}px`;
+      pill.style.height = `${active.offsetHeight}px`;
+      pill.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    };
+    place();
+    // na primeira medição a pílula só aparece no lugar; depois disso, desliza
+    requestAnimationFrame(() => pill.setAttribute("data-ready", ""));
+    const ro = new ResizeObserver(place);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [tab]);
+
   const onKey = (e: React.KeyboardEvent, i: number) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const next = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
@@ -36,7 +58,8 @@ export default function OceanDemo({ tabLabels, label }: { tabLabels: string[]; l
 
   return (
     <div className="ocean-demo">
-      <div className="ocean-tabs" role="tablist" aria-label={label}>
+      <div className="ocean-tabs" role="tablist" aria-label={label} ref={listRef}>
+        <span className="ocean-pill" ref={pillRef} aria-hidden="true" />
         {tabs.map((t, i) => (
           <button
             key={t.id}

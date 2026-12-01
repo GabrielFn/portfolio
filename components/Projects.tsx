@@ -13,7 +13,7 @@ export function Projects({ items, labels }: { items: Project[]; labels: { wip: s
     // só no celular (mesmo breakpoint do layout de uma coluna)
     if (!window.matchMedia("(max-width: 860px)").matches) return;
     const startTop = el.getBoundingClientRect().top;
-    // um pouco mais que --dur-panel (350ms) + o atraso do conteúdo
+    // cobre a abertura do painel (--dur-panel, 350ms) com folga
     const until = performance.now() + 500;
     const keep = () => {
       const delta = el.getBoundingClientRect().top - startTop;

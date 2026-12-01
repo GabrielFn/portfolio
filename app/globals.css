@@ -163,6 +163,31 @@ button, .btn { user-select: none; -webkit-user-select: none; }
 .hl-v { font-size: clamp(26px, 2.4vw, 34px); font-weight: 700; font-variation-settings: "wdth" 112; letter-spacing: -.02em; line-height: 1; }
 .hl-l { font-size: 14px; color: var(--text-2); max-width: 30ch; line-height: 1.45; }
 
+/* entrada do hero: só no carregamento, uma vez por visita.
+   | elemento   | papel     | início | duração | movimento        |
+   | nome       | principal | 0ms    | 650ms   | sobe 16px        |
+   | status     | detalhe   | 0ms    | 400ms   | só fade          |
+   | foto       | principal | 60ms   | 650ms   | assenta 0.96 → 1 |
+   | cargo      | apoio     | 140ms  | 500ms   | sobe 10px        |
+   | intro      | apoio     | 190ms  | 500ms   | sobe 8px         |
+   | botões     | apoio     | 230ms  | 500ms   | sobe 6px         |
+   | destaques  | detalhe   | 280ms  | 500ms   | só fade          |
+   Nome e foto partem de opacity .01, não 0: o Chrome não conta elementos
+   com opacity 0 como LCP, e o nome é o maior elemento da primeira tela.
+   Sem JS e sem estado inicial no CSS base: com movimento reduzido tudo
+   já aparece no lugar. */
+@keyframes hero-rise { from { opacity: var(--o, 0); transform: translateY(var(--y, 8px)); } }
+@keyframes hero-settle { from { opacity: .01; transform: scale(.96); } }
+@keyframes hero-fade { from { opacity: 0; } }
+.hero-main .name { --o: .01; --y: 16px; animation: hero-rise 650ms var(--ease-out) both; }
+.hero-main .status { animation: hero-fade 400ms ease both; }
+.hero-photo { animation: hero-settle 650ms var(--ease-out) 60ms both; }
+.hero-main .hero-role { --y: 10px; animation: hero-rise 500ms var(--ease-out) 140ms both; }
+.hero-main .hero-intro { --y: 8px; animation: hero-rise 500ms var(--ease-out) 190ms both; }
+.hero-main .hero-cta { --y: 6px; animation: hero-rise 500ms var(--ease-out) 230ms both; }
+.highlights { animation: hero-fade 500ms ease 280ms both; }
+.hero-grid { animation: hero-fade 900ms ease both; }
+
 @media (max-width: 860px) {
   .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero-side { order: -1; justify-content: flex-start; }
@@ -207,9 +232,17 @@ button, .btn { user-select: none; -webkit-user-select: none; }
 .ocean-links { display: flex; gap: 20px; }
 .ocean-slot { grid-column: 7 / span 6; min-width: 0; }
 .ocean-demo { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px; display: flex; flex-direction: column; gap: 8px; min-height: 380px; }
-.ocean-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; }
-.ocean-tab { font: 500 14px/1 var(--font); min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease; }
-.ocean-tab[aria-selected="true"] { background: var(--surface-2); color: var(--text); }
+.ocean-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; }
+.ocean-tab { position: relative; font: 500 14px/1 var(--font); min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; transition: color var(--dur-hover) ease; }
+.ocean-tab[aria-selected="true"] { color: var(--text); }
+/* fundo da aba ativa; o JS posiciona. Movimento na tela: ease-in-out, curto */
+.ocean-pill {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  border-radius: 10px; background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+.ocean-pill[data-ready] { transition: transform 280ms var(--ease-in-out), width 280ms var(--ease-in-out), height 280ms var(--ease-in-out); }
 /* canvas claro como no Storybook; o Ocean usa Avenir (licenciada), sem ela cai na fonte do site */
 .ocean-canvas {
   height: 420px; padding: 32px; overflow: visible;
@@ -272,12 +305,14 @@ button, .btn { user-select: none; -webkit-user-select: none; }
 .ppanel-in { max-width: var(--max); margin: 0 auto; padding: 8px var(--pad) 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
 
 /* conteúdo entra logo depois do painel; ao fechar, sai junto, sem atraso */
-.ppanel-text, .pmock {
+.ppanel-text {
   opacity: 0; transform: translateY(8px);
   transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-panel) var(--ease-out);
 }
 .prow[data-open="true"] .ppanel-text { opacity: 1; transform: none; transition-delay: 60ms; }
-.prow[data-open="true"] .pmock { opacity: 1; transform: none; transition-delay: 100ms; }
+/* a área dos prints só faz fade: quem se move é o leque (uma entrada por bloco) */
+.pmock { opacity: 0; transition: opacity var(--dur-reveal) var(--ease-out); }
+.prow[data-open="true"] .pmock { opacity: 1; transition-delay: 80ms; }
 
 .ppanel-text { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 20px; }
 .ppanel-text p { margin: 0; max-width: 48ch; font-size: 19px; line-height: 1.5; color: var(--text); }
@@ -305,12 +340,25 @@ button, .btn { user-select: none; -webkit-user-select: none; }
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 30px 60px -25px rgba(0,0,0,.7);
 }
 .shots[data-count="3"] .shot { height: 300px; }
-.shots[data-count="3"] .shot:nth-child(1) { transform: rotate(-6deg) translateX(24px); z-index: 1; }
-.shots[data-count="3"] .shot:nth-child(2) { transform: translateY(-16px) scale(1.08); z-index: 2; }
-.shots[data-count="3"] .shot:nth-child(3) { transform: rotate(6deg) translateX(-24px); z-index: 1; }
-.shots[data-count="2"] .shot:nth-child(1) { transform: rotate(-5deg) translateX(16px); }
-.shots[data-count="2"] .shot:nth-child(2) { transform: rotate(5deg) translateX(-16px) translateY(-12px); z-index: 2; }
-.shots[data-count="1"] .shot { transform: rotate(-3deg); }
+
+/* leque: fechado, os prints ficam empilhados no centro (--stack);
+   ao abrir o projeto, se espalham (--fan). translateX em % usa a largura
+   do próprio print, então o empilhamento funciona em qualquer tamanho.
+   Abre devagar o bastante para se ler como um gesto; fecha rápido e junto. */
+.shot {
+  transform: var(--stack, none);
+  transition: transform 200ms var(--ease-out);
+}
+.prow[data-open="true"] .shot {
+  transform: var(--fan, none);
+  transition: transform 550ms var(--ease-out) 90ms;
+}
+.shots[data-count="3"] .shot:nth-child(1) { --stack: translateX(100%) scale(.94); --fan: rotate(-6deg) translateX(24px); z-index: 1; }
+.shots[data-count="3"] .shot:nth-child(2) { --stack: scale(1.02); --fan: translateY(-16px) scale(1.08); z-index: 2; }
+.shots[data-count="3"] .shot:nth-child(3) { --stack: translateX(-100%) scale(.94); --fan: rotate(6deg) translateX(-24px); z-index: 1; }
+.shots[data-count="2"] .shot:nth-child(1) { --stack: translateX(50%) scale(.96); --fan: rotate(-5deg) translateX(16px); }
+.shots[data-count="2"] .shot:nth-child(2) { --stack: translateX(-50%); --fan: rotate(5deg) translateX(-16px) translateY(-12px); z-index: 2; }
+.shots[data-count="1"] .shot { --stack: rotate(0deg) scale(.96); --fan: rotate(-3deg); }
 .shots-cap { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--text-2); white-space: nowrap; }
 
 /* fallback sem prints: celular esquemático */
@@ -386,8 +434,8 @@ button, .btn { user-select: none; -webkit-user-select: none; }
   .pmock { height: 350px; }
   .shot { height: 280px; }
   .shots[data-count="3"] .shot { height: 230px; }
-  .shots[data-count="3"] .shot:nth-child(1), .shots[data-count="2"] .shot:nth-child(1) { transform: rotate(-6deg) translateX(18px); }
-  .shots[data-count="3"] .shot:nth-child(3) { transform: rotate(6deg) translateX(-18px); }
+  .shots[data-count="3"] .shot:nth-child(1), .shots[data-count="2"] .shot:nth-child(1) { --fan: rotate(-6deg) translateX(18px); }
+  .shots[data-count="3"] .shot:nth-child(3) { --fan: rotate(6deg) translateX(-18px); }
   .shots[data-count="1"] { padding-bottom: 24px; }
 }
 
