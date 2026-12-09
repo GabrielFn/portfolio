@@ -128,7 +128,7 @@ export const en: Dict = {
       name: "Sacou",
       kind: "Mobile app",
       process: {
-        title: "How I'm building it with AI",
+        title: "How I built it with AI",
         items: [
           "Before any code, competitor research and a UX/UI proposal were produced and reviewed against each other, and the 43 pilot screens were designed.",
           "Claude Code acts as the orchestrator: for each backlog task it calls separate agents for analysis, development, review, security review and testing. Reviewer and tester are always fresh agents that never saw the implementer's reasoning.",
@@ -137,7 +137,12 @@ export const en: Dict = {
           "The volleyball rules exist in TypeScript, in the app, and in C#, in the API. Differential tests compared both across 7,808 simulated matches with zero differences.",
         ],
       },
-      wip: true,
+      links: [
+        { href: "https://play.google.com/store/apps/details?id=com.sacou.app", label: "View on Google Play" },
+        { href: "https://sacou.vercel.app", label: "sacou.vercel.app" },
+      ],
+      store: ptProject("sacou").store,
+      icon: ptProject("sacou").icon,
       shots: ptProject("sacou").shots,
       summary: "Organizes pickup volleyball games.",
       stack: "React Native (Expo), TypeScript, ASP.NET Core (.NET 10), EF Core, PostgreSQL, pnpm + Turborepo monorepo",
