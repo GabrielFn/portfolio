@@ -111,6 +111,37 @@ export const pt = {
 
   projects: [
     {
+      slug: "sacou",
+      name: "Sacou",
+      kind: "App mobile",
+      process: {
+        title: "Como desenvolvi com IA",
+        items: [
+          "Antes do código, a pesquisa de concorrentes e a proposta de UX/UI foram feitas e revisadas uma contra a outra, e as 43 telas do piloto foram desenhadas.",
+          "O Claude Code atua como orquestrador: para cada tarefa do backlog, chama agentes separados de análise, desenvolvimento, revisão, revisão de segurança e testes. Revisor e testador são sempre agentes novos, que não viram o raciocínio de quem implementou.",
+          "Se a revisão ou os testes reprovam, a tarefa volta ao desenvolvedor; depois de 3 ciclos reprovados, a decisão sobe para mim. Eu decido produto, custos, acessos e qualquer passo irreversível.",
+          "Cada sessão começa do zero e tudo fica no repositório: 62 ADRs, diário das sessões, modelo de ameaças, checklist ASVS/MASVS e inventário LGPD.",
+          "As regras do vôlei existem em TypeScript, no app, e em C#, na API. Testes diferenciais compararam as duas em 7.808 partidas simuladas, sem nenhuma diferença.",
+        ],
+      },
+      links: [
+        { href: "https://play.google.com/store/apps/details?id=com.sacou.app", label: "Ver na Play Store" },
+        { href: "https://sacou.vercel.app", label: "sacou.vercel.app" },
+      ],
+      store: { os: "Android", category: "SportsApplication" },
+      icon: "https://play-lh.googleusercontent.com/pcsb/AEecphbdqnNzFjJqZF1jaApvqySh5N62tZMBABaHOS3mCnsPfZWc1wo47NiEWESCbiPEoCtN9nxxdJdyUx0JIUQWbDiwaozQOw",
+      shots: [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZxTTdX6Yff1XOo9uYp6dpNMxPbXfcMTPdjt4PpVkanDlBADauxxCxoZzP4Y03hDTLerAYLyrIdh7sypMnMiopGkanZQnVG",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphac0Sg8sUJhYAVgq_6sePahEjimw_-cqCjWunp-DiwJAW3Ur30mAQVrB2R9KADvZvxgNc3w2mmGuXGSeCu2MHz568djR6Q",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphb5YrLBerYmzDfeokYfKikFyzrdUKQ5lq8BBSX7Ducil8aIK1NyGyaPl-UtMP5kmf_x436d-9heIazcAMgSM2ICWJrmQHGp",
+      ],
+      summary: "Organiza racha de vôlei.",
+      stack: "React Native (Expo), TypeScript, ASP.NET Core (.NET 10), EF Core, PostgreSQL, monorepo pnpm + Turborepo",
+      color: "#FF7A45",
+      ink: "#FFFFFF",
+      soft: "#F4C430",
+    },
+    {
       slug: "pmoc-rapido",
       name: "PMOC Rápido",
       kind: "App Android",
@@ -144,37 +175,6 @@ export const pt = {
       color: "#F59AB4",
       ink: "#45182A",
       soft: "#FDEFF3",
-    },
-    {
-      slug: "sacou",
-      name: "Sacou",
-      kind: "App mobile",
-      process: {
-        title: "Como desenvolvi com IA",
-        items: [
-          "Antes do código, a pesquisa de concorrentes e a proposta de UX/UI foram feitas e revisadas uma contra a outra, e as 43 telas do piloto foram desenhadas.",
-          "O Claude Code atua como orquestrador: para cada tarefa do backlog, chama agentes separados de análise, desenvolvimento, revisão, revisão de segurança e testes. Revisor e testador são sempre agentes novos, que não viram o raciocínio de quem implementou.",
-          "Se a revisão ou os testes reprovam, a tarefa volta ao desenvolvedor; depois de 3 ciclos reprovados, a decisão sobe para mim. Eu decido produto, custos, acessos e qualquer passo irreversível.",
-          "Cada sessão começa do zero e tudo fica no repositório: 62 ADRs, diário das sessões, modelo de ameaças, checklist ASVS/MASVS e inventário LGPD.",
-          "As regras do vôlei existem em TypeScript, no app, e em C#, na API. Testes diferenciais compararam as duas em 7.808 partidas simuladas, sem nenhuma diferença.",
-        ],
-      },
-      links: [
-        { href: "https://play.google.com/store/apps/details?id=com.sacou.app", label: "Ver na Play Store" },
-        { href: "https://sacou.vercel.app", label: "sacou.vercel.app" },
-      ],
-      store: { os: "Android", category: "SportsApplication" },
-      icon: "https://play-lh.googleusercontent.com/pcsb/AEecphbdqnNzFjJqZF1jaApvqySh5N62tZMBABaHOS3mCnsPfZWc1wo47NiEWESCbiPEoCtN9nxxdJdyUx0JIUQWbDiwaozQOw",
-      shots: [
-        "https://play-lh.googleusercontent.com/pcsb/AEecphZxTTdX6Yff1XOo9uYp6dpNMxPbXfcMTPdjt4PpVkanDlBADauxxCxoZzP4Y03hDTLerAYLyrIdh7sypMnMiopGkanZQnVG",
-        "https://play-lh.googleusercontent.com/pcsb/AEecphac0Sg8sUJhYAVgq_6sePahEjimw_-cqCjWunp-DiwJAW3Ur30mAQVrB2R9KADvZvxgNc3w2mmGuXGSeCu2MHz568djR6Q",
-        "https://play-lh.googleusercontent.com/pcsb/AEecphb5YrLBerYmzDfeokYfKikFyzrdUKQ5lq8BBSX7Ducil8aIK1NyGyaPl-UtMP5kmf_x436d-9heIazcAMgSM2ICWJrmQHGp",
-      ],
-      summary: "Organiza racha de vôlei.",
-      stack: "React Native (Expo), TypeScript, ASP.NET Core (.NET 10), EF Core, PostgreSQL, monorepo pnpm + Turborepo",
-      color: "#FF7A45",
-      ink: "#FFFFFF",
-      soft: "#F4C430",
     },
   ] as Project[],
 

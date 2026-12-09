@@ -97,6 +97,31 @@ export const en: Dict = {
   },
   projects: [
     {
+      slug: "sacou",
+      name: "Sacou",
+      kind: "Mobile app",
+      process: {
+        title: "How I built it with AI",
+        items: [
+          "Before any code, competitor research and a UX/UI proposal were produced and reviewed against each other, and the 43 pilot screens were designed.",
+          "Claude Code acts as the orchestrator: for each backlog task it calls separate agents for analysis, development, review, security review and testing. Reviewer and tester are always fresh agents that never saw the implementer's reasoning.",
+          "If review or tests fail, the task goes back to the developer; after 3 failed cycles, the decision comes to me. I own product, costs, access and any irreversible step.",
+          "Every session starts from scratch and everything lives in the repository: 62 ADRs, session logs, a threat model, an ASVS/MASVS checklist and an LGPD data inventory.",
+          "The volleyball rules exist in TypeScript, in the app, and in C#, in the API. Differential tests compared both across 7,808 simulated matches with zero differences.",
+        ],
+      },
+      links: [
+        { href: "https://play.google.com/store/apps/details?id=com.sacou.app", label: "View on Google Play" },
+        { href: "https://sacou.vercel.app", label: "sacou.vercel.app" },
+      ],
+      store: ptProject("sacou").store,
+      icon: ptProject("sacou").icon,
+      shots: ptProject("sacou").shots,
+      summary: "Organizes pickup volleyball games.",
+      stack: "React Native (Expo), TypeScript, ASP.NET Core (.NET 10), EF Core, PostgreSQL, pnpm + Turborepo monorepo",
+      ...color("sacou"),
+    },
+    {
       slug: "pmoc-rapido",
       name: "PMOC Rápido",
       kind: "Android app",
@@ -122,31 +147,6 @@ export const en: Dict = {
       links: [{ href: "https://tal-dono-tal-pet.vercel.app", label: "Open the app" }],
       shots: ptProject("tal-dono-tal-pet").shots,
       ...color("tal-dono-tal-pet"),
-    },
-    {
-      slug: "sacou",
-      name: "Sacou",
-      kind: "Mobile app",
-      process: {
-        title: "How I built it with AI",
-        items: [
-          "Before any code, competitor research and a UX/UI proposal were produced and reviewed against each other, and the 43 pilot screens were designed.",
-          "Claude Code acts as the orchestrator: for each backlog task it calls separate agents for analysis, development, review, security review and testing. Reviewer and tester are always fresh agents that never saw the implementer's reasoning.",
-          "If review or tests fail, the task goes back to the developer; after 3 failed cycles, the decision comes to me. I own product, costs, access and any irreversible step.",
-          "Every session starts from scratch and everything lives in the repository: 62 ADRs, session logs, a threat model, an ASVS/MASVS checklist and an LGPD data inventory.",
-          "The volleyball rules exist in TypeScript, in the app, and in C#, in the API. Differential tests compared both across 7,808 simulated matches with zero differences.",
-        ],
-      },
-      links: [
-        { href: "https://play.google.com/store/apps/details?id=com.sacou.app", label: "View on Google Play" },
-        { href: "https://sacou.vercel.app", label: "sacou.vercel.app" },
-      ],
-      store: ptProject("sacou").store,
-      icon: ptProject("sacou").icon,
-      shots: ptProject("sacou").shots,
-      summary: "Organizes pickup volleyball games.",
-      stack: "React Native (Expo), TypeScript, ASP.NET Core (.NET 10), EF Core, PostgreSQL, pnpm + Turborepo monorepo",
-      ...color("sacou"),
     },
   ],
   stack: [
